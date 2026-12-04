@@ -1,0 +1,981 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d90429">
+<title>AdPulse | Brand Spotter</title>
+
+<style>
+:root{
+  --red:#d90429;
+  --darkred:#a30220;
+  --white:#fff;
+  --black:#1b1b1f;
+  --muted:#777;
+  --green:#16a34a;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--red);
+  color:var(--white);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+header{
+  text-align:center;
+  padding:23px 15px 16px;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.logo span{color:#fff}
+
+.subtitle{
+  font-size:12px;
+  opacity:.85;
+  margin-top:5px;
+  letter-spacing:1px;
+}
+
+main{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  padding:10px 13px 25px;
+}
+
+.card{
+  width:100%;
+  max-width:460px;
+  background:#fff;
+  color:var(--black);
+  border-radius:22px;
+  padding:17px;
+  align-self:flex-start;
+  box-shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+  font-size:13px;
+  color:#666;
+}
+
+.flame{
+  background:var(--red);
+  color:#fff;
+  padding:8px 13px;
+  border-radius:20px;
+  font-size:15px;
+  font-weight:850;
+  box-shadow:0 3px 0 #a30220;
+}
+
+.reward{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff0f2;
+  border:1px solid #ffd4dc;
+  border-radius:12px;
+  padding:11px 13px;
+  margin-bottom:13px;
+}
+
+.reward small{
+  color:#777;
+  font-size:12px;
+}
+
+.reward strong{
+  color:var(--red);
+  font-size:17px;
+}
+
+.bar{
+  height:7px;
+  background:#f1d5da;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:16px;
+}
+
+.bar div{
+  height:100%;
+  background:var(--red);
+  transition:width .3s;
+}
+
+.video-title{
+  font-size:13px;
+  font-weight:750;
+  margin-bottom:9px;
+  color:#555;
+}
+
+.frame{
+  position:relative;
+  width:100%;
+  max-width:260px;
+  aspect-ratio:9/16;
+  margin:auto;
+  border-radius:15px;
+  overflow:hidden;
+  background:#111;
+}
+
+.frame iframe,
+.frame .note{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+.note{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:15px;
+  color:#fff;
+  background:#222;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.tap{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:transparent;
+  border:0;
+  cursor:pointer;
+  z-index:2;
+}
+
+.tap span{
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  background:rgba(0,0,0,.65);
+  color:#fff;
+  font-size:27px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.tap.on span{opacity:0}
+
+.video-controls{
+  max-width:260px;
+  margin:11px auto 0;
+  display:grid;
+  grid-template-columns:1fr 1.4fr 1fr;
+  gap:8px;
+}
+
+.vbtn{
+  padding:11px 5px;
+  border:1px solid #e6e6e6;
+  border-radius:10px;
+  background:#fff;
+  color:var(--red);
+  font-size:13px;
+  font-weight:750;
+  cursor:pointer;
+}
+
+.vbtn:active{background:#fff0f2}
+
+.question{
+  font-size:18px;
+  font-weight:800;
+  line-height:1.4;
+  margin:20px 0 12px;
+}
+
+.opt{
+  display:block;
+  width:100%;
+  text-align:left;
+  margin-top:9px;
+  padding:14px;
+  font-size:15px;
+  border:1.5px solid #e2e2e2;
+  border-radius:11px;
+  background:#fff;
+  color:#242424;
+  font-weight:700;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.opt:active{transform:scale(.985)}
+
+.opt.bad{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+  animation:shake .3s;
+}
+
+.opt.good{
+  background:var(--green);
+  border-color:var(--green);
+  color:#fff;
+}
+
+.opt:disabled{
+  cursor:not-allowed;
+  opacity:.75;
+}
+
+.feedback{
+  min-height:25px;
+  text-align:center;
+  margin-top:12px;
+  font-size:13px;
+  font-weight:750;
+  color:var(--red);
+}
+
+.done{
+  text-align:center;
+  padding:28px 8px;
+  color:var(--black);
+}
+
+.done .trophy{
+  font-size:66px;
+  margin-bottom:10px;
+}
+
+.done h2{
+  font-size:25px;
+  color:var(--red);
+  margin:5px 0;
+}
+
+.done p{
+  font-size:14px;
+  color:#666;
+  line-height:1.6;
+}
+
+.final-flame{
+  background:#fff0f2;
+  border-radius:15px;
+  padding:18px;
+  margin:20px 0;
+}
+
+.final-flame strong{
+  display:block;
+  font-size:34px;
+  color:var(--red);
+}
+
+.final-flame small{
+  color:#666;
+}
+
+.close-btn{
+  width:100%;
+  border:0;
+  padding:16px;
+  background:var(--red);
+  color:#fff;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.close-btn:active{background:var(--darkred)}
+
+.done-note{
+  font-size:12px!important;
+  margin-top:14px;
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  font-size:11px;
+  opacity:.85;
+  letter-spacing:.5px;
+}
+
+canvas.confetti{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:20;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  75%{transform:translateX(6px)}
+}
+
+@keyframes bump{
+  50%{transform:scale(1.17)}
+}
+
+.flame.bump{animation:bump .3s}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AD<span>PULSE</span></div>
+  <div class="subtitle">BRAND SPOTTER TASK</div>
+</header>
+
+<main>
+<div class="card" id="app"></div>
+</main>
+
+<footer>
+ADPULSE • DAILY BRAND RECOGNITION TASK
+</footer>
+
+<script>
+
+/* ================= SETTINGS ================= */
+
+const NO_MORE = "No more tasks for today";
+
+const VIDEOS = [
+  "wBs88GrYQn8",
+  "N2e9WinrRRI",
+  "TxBCRog6Kd4",
+  "SA3-PvGWFII",
+  "FAu0uxGeOls",
+  "V4n0kUQzpJA",
+  "KI6Caq8XXm8",
+  "ybHuIXfGT3k",
+  "Vijz0T3K9ws",
+  "BpU4PIDf9Uw",
+  "AWh1ADLnTx0",
+  "ibO8q_WpaLc",
+  "pjvn3j9D3Lw",
+  "DBju4zjRD3Y",
+  "T7OvkuwGC0A",
+  "9iM8wqkYlsQ",
+  "jx56TyVCWf8",
+  "vhUBVKzQCOk",
+  "Nq_Y76HqTs0",
+  "ErNsCp_Tfsk"
+];
+
+const BACKUPS = [
+  "b86VxsM0bBQ",
+  "iDASzpDf3C4",
+  "yjuiGQ1advU",
+  "mPagglcSDxM",
+  "5puFJzCrU0A",
+  "FzuhBFJXkQ8",
+  "bYY3XDwLu58",
+  "h73RkuVFMmg",
+  "FiH4TQL48g8",
+  "CxnmM7b8oF8",
+  "7fsCqUbhflE",
+  "4Hwl5DJTsks",
+  "74QoR-R1g9I",
+  "5RfnFcIdLRw",
+  "Y55j_SZgI-U",
+  "X4dLWpXp6zw",
+  "z35tKnfST0M",
+  "t-cUgL8zQIM",
+  "8zV5i87Z9xQ",
+  "EywgHYxLYkw"
+];
+
+/* ================= QUESTIONS ================= */
+
+const P = (a,w) => ({
+  q:"Which brand is in this video?",
+  answer:a,
+  options:[a,...w]
+});
+
+const TASKS = [
+  P("Chanel",["Dior","Hermès","Burberry"]),
+  P("Hermès",["Louis Vuitton","Chanel","Fendi"]),
+  P("Prada",["Gucci","Versace","Miu Miu"]),
+  P("Patagonia",["The North Face","Columbia","Arc'teryx"]),
+  P("Versace",["Dolce & Gabbana","Armani","Fendi"]),
+  P("Columbia",["The North Face","Patagonia","L.L.Bean"]),
+  P("Under Armour",["Nike","adidas","Reebok"]),
+  P("YETI",["Stanley","Igloo","Coleman"]),
+  P("Oakley",["Ray-Ban","Maui Jim","Persol"]),
+  P("Casio G-Shock",["Timex","Seiko","Citizen"]),
+  P("Logitech",["Razer","SteelSeries","Corsair"]),
+  P("Keurig",["Nespresso","Mr. Coffee","Cuisinart"]),
+  P("KitchenAid",["Cuisinart","Breville","Hamilton Beach"]),
+  P("Fitbit",["Garmin","Whoop","Oura"]),
+  P("Birkenstock",["Crocs","Teva","Chaco"]),
+  P("Monster Energy",["Red Bull","Rockstar","Celsius"]),
+  P("Anker",["Belkin","Mophie","RAVPower"]),
+  P("Marshall",["JBL","Bose","Sonos"]),
+  P("Jeep",["Land Rover","Toyota","Ford"]),
+  P("Adobe",["Canva","CorelDRAW","Affinity"])
+];
+
+/* ================= STATE ================= */
+
+const app = document.getElementById("app");
+
+const KEY = "brandspotter_tasks_" +
+  new Date().toISOString().slice(0,10);
+
+let idx = 0;
+let token = 0;
+let playing = false;
+let curIdx = -1;
+let curBox = null;
+let usedBackup = false;
+let gotMsg = false;
+let watch = null;
+let pendingSeek = null;
+let finishing = false;
+
+try{
+  idx = parseInt(localStorage.getItem(KEY)||"0",10)||0;
+}catch(e){}
+
+idx = Math.max(0,Math.min(idx,TASKS.length));
+
+const save = () => {
+  try{localStorage.setItem(KEY,String(idx));}catch(e){}
+};
+
+const flames = () => idx * 50;
+
+const shuffle = a =>
+  a.map(v=>[Math.random(),v])
+   .sort((x,y)=>x[0]-y[0])
+   .map(p=>p[1]);
+
+const idOf = v => {
+  v=String(v||"").trim();
+  if(!v)return "";
+  const m=v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)
+       ||v.match(/^([\w-]{11})$/);
+  return m?m[1]:"";
+};
+
+/* ================= VIDEO PLAYER ================= */
+
+const ytCmd = (cmd,args=[]) => {
+  const f=document.querySelector(".frame iframe");
+  if(f){
+    f.contentWindow.postMessage(
+      JSON.stringify({
+        event:"command",
+        func:cmd,
+        args:args
+      }),
+      "*"
+    );
+  }
+};
+
+function seekBy(seconds){
+  if(!document.querySelector(".frame iframe"))return;
+  pendingSeek=seconds;
+  ytCmd("getCurrentTime");
+}
+
+const setBtn = () => {
+  const b=document.getElementById("ctl");
+  if(b)b.textContent=playing?"⏸ Pause":"▶ Play";
+
+  const t=document.getElementById("tap");
+  if(t)t.classList.toggle("on",playing);
+};
+
+function togglePlay(){
+  if(playing){
+    ytCmd("pauseVideo");
+  }else{
+    ytCmd("unMute");
+    ytCmd("playVideo");
+  }
+  playing=!playing;
+  setBtn();
+}
+
+function fallback(){
+  clearTimeout(watch);
+  if(curIdx<0||!curBox)return;
+
+  const b=idOf(BACKUPS[curIdx]);
+
+  if(!usedBackup&&b){
+    usedBackup=true;
+    mountPlayer(curBox,b);
+    return;
+  }
+
+  const fr=curBox.querySelector(".frame");
+
+  if(fr){
+    fr.innerHTML=
+      '<div class="note">This video can’t be played right now.<br>You can still answer below.</div>';
+  }
+
+  const c=document.getElementById("videoControls");
+  if(c)c.style.display="none";
+}
+
+window.addEventListener("message",e=>{
+  if(!/youtube/.test(e.origin))return;
+
+  gotMsg=true;
+
+  try{
+    const d=JSON.parse(e.data);
+
+    if(d.event==="onError"){
+      fallback();
+      return;
+    }
+
+    let st=null;
+
+    if(d.event==="onStateChange"){
+      st=d.info;
+    }else if(d.event==="infoDelivery"&&d.info){
+
+      if(typeof d.info.playerState==="number"){
+        st=d.info.playerState;
+      }
+
+      if(pendingSeek!==null&&typeof d.info.currentTime==="number"){
+
+        const target=Math.max(
+          0,d.info.currentTime+pendingSeek
+        );
+
+        pendingSeek=null;
+
+        ytCmd("seekTo",[target,true]);
+      }
+    }
+
+    if(st===1||st===2||st===0){
+      playing=st===1;
+      setBtn();
+    }
+
+  }catch(x){}
+});
+
+function mountPlayer(box,id){
+
+  clearTimeout(watch);
+
+  playing=false;
+  gotMsg=false;
+  pendingSeek=null;
+
+  box.innerHTML=
+    '<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/'+id+
+    '?enablejsapi=1&controls=0&rel=0&modestbranding=1&playsinline=1&loop=1&playlist='+id+
+    '&origin='+encodeURIComponent(location.origin)+
+    '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'+
+    '<button class="tap" id="tap" aria-label="Play or pause"><span>▶</span></button></div>'+
+    '<div class="video-controls" id="videoControls">'+
+    '<button class="vbtn" id="rewind">↶ 10s</button>'+
+    '<button class="vbtn" id="ctl">▶ Play</button>'+
+    '<button class="vbtn" id="forward">10s ↷</button>'+
+    '</div>';
+
+  const f=box.querySelector("iframe");
+
+  f.onload=()=>{
+    f.contentWindow.postMessage(
+      JSON.stringify({
+        event:"listening",
+        id:1,
+        channel:"widget"
+      }),
+      "*"
+    );
+  };
+
+  document.getElementById("ctl").onclick=togglePlay;
+  document.getElementById("tap").onclick=togglePlay;
+
+  document.getElementById("rewind").onclick=()=>{
+    seekBy(-10);
+  };
+
+  document.getElementById("forward").onclick=()=>{
+    seekBy(10);
+  };
+
+  setBtn();
+
+  const mine=token;
+
+  watch=setTimeout(()=>{
+    if(mine===token&&!gotMsg)fallback();
+  },10000);
+}
+
+function showVideo(i,box){
+
+  box.innerHTML=
+    '<div class="frame"><div class="note">Loading video…</div></div>';
+
+  curIdx=i;
+  curBox=box;
+  usedBackup=false;
+
+  let id=idOf(VIDEOS[i]);
+
+  if(!id){
+    id=idOf(BACKUPS[i]);
+    usedBackup=true;
+  }
+
+  if(!id){
+    fallback();
+    return;
+  }
+
+  mountPlayer(box,id);
+}
+
+/* ================= CONFETTI ================= */
+
+function confetti(){
+
+  const c=document.createElement("canvas");
+  c.className="confetti";
+  c.width=innerWidth;
+  c.height=innerHeight;
+
+  document.body.appendChild(c);
+
+  const g=c.getContext("2d");
+
+  const colors=[
+    "#d90429","#ffffff","#ffb703",
+    "#16a34a","#3b82f6","#f472b6"
+  ];
+
+  const ps=Array.from({length:160},()=>({
+    x:c.width/2,
+    y:c.height*.35,
+    vx:(Math.random()-.5)*17,
+    vy:-Math.random()*15-4,
+    s:Math.random()*8+4,
+    r:Math.random()*6,
+    vr:(Math.random()-.5)*.4,
+    col:colors[Math.floor(Math.random()*colors.length)]
+  }));
+
+  const t0=performance.now();
+
+  (function frame(now){
+
+    const dt=now-t0;
+
+    g.clearRect(0,0,c.width,c.height);
+
+    ps.forEach(p=>{
+
+      p.vy+=.32;
+      p.x+=p.vx;
+      p.y+=p.vy;
+      p.r+=p.vr;
+
+      g.save();
+      g.translate(p.x,p.y);
+      g.rotate(p.r);
+
+      g.globalAlpha=Math.max(0,1-dt/2500);
+      g.fillStyle=p.col;
+
+      g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
+
+      g.restore();
+    });
+
+    if(dt<2500){
+      requestAnimationFrame(frame);
+    }else{
+      c.remove();
+    }
+
+  })(t0);
+}
+
+/* ================= COMPLETION JINGLE ================= */
+
+function completionJingle(){
+
+  try{
+
+    const AC=window.AudioContext||window.webkitAudioContext;
+    const ac=new AC();
+
+    const notes=[
+      [523.25,.18],
+      [659.25,.18],
+      [783.99,.18],
+      [1046.5,.45]
+    ];
+
+    notes.forEach((n,i)=>{
+
+      const o=ac.createOscillator();
+      const g=ac.createGain();
+
+      o.type="sine";
+      o.frequency.value=n[0];
+
+      g.gain.setValueAtTime(.001,ac.currentTime+i*.2);
+      g.gain.exponentialRampToValueAtTime(.13,ac.currentTime+i*.2+.04);
+      g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.2+n[1]);
+
+      o.connect(g);
+      g.connect(ac.destination);
+
+      o.start(ac.currentTime+i*.2);
+      o.stop(ac.currentTime+i*.2+n[1]);
+    });
+
+    setTimeout(()=>ac.close(),1600);
+
+  }catch(e){}
+}
+
+/* ================= WRONG ANSWER VIBRATION ================= */
+
+function wrongVibration(){
+
+  try{
+    if(navigator.vibrate){
+      navigator.vibrate([100,50,100]);
+    }
+  }catch(e){}
+}
+
+/* ================= COMPLETION SCREEN ================= */
+
+function finishTasks(){
+
+  if(finishing)return;
+
+  finishing=true;
+
+  token++;
+
+  clearTimeout(watch);
+
+  confetti();
+  completionJingle();
+
+  app.innerHTML=`
+    <div class="done">
+
+      <div class="trophy">🏆</div>
+
+      <h2>REWARD ACCOMPLISHED!</h2>
+
+      <p>
+        Excellent work! You have successfully
+        completed all your Brand Spotter tasks.
+      </p>
+
+      <div class="final-flame">
+        <strong>🔥 ${flames()}</strong>
+        <small>Total Flames Earned</small>
+      </div>
+
+      <h3 style="color:#d90429;font-size:20px">
+        ${NO_MORE}
+      </h3>
+
+      <p>
+        You have completed all available
+        Brand Spotter questions for today.
+      </p>
+
+      <button class="close-btn" id="closePage">
+        CLOSE PAGE & CHECK BALANCE
+      </button>
+
+      <p class="done-note">
+        Return to AdPulse and check your wallet balance.
+      </p>
+
+    </div>
+  `;
+
+  document.getElementById("closePage").onclick=()=>{
+
+    window.close();
+
+    setTimeout(()=>{
+      const b=document.getElementById("closePage");
+      if(b){
+        b.textContent="YOU CAN NOW CLOSE THIS PAGE";
+      }
+    },300);
+  };
+}
+
+/* ================= RENDER QUESTIONS ================= */
+
+function render(){
+
+  token++;
+
+  if(idx>=TASKS.length){
+    finishTasks();
+    return;
+  }
+
+  const t=TASKS[idx];
+
+  app.innerHTML=`
+
+    <div class="top">
+      <span>Question ${idx+1} of ${TASKS.length}</span>
+      <span class="flame" id="flame">🔥 ${flames()}</span>
+    </div>
+
+    <div class="reward">
+      <small>Correct answer reward</small>
+      <strong>+50 🔥</strong>
+    </div>
+
+    <div class="bar">
+      <div style="width:${idx/TASKS.length*100}%"></div>
+    </div>
+
+    <div class="video-title">
+      VIDEO TASK ${idx+1}
+    </div>
+
+    <div id="m"></div>
+
+    <h2 class="question"></h2>
+
+    <div id="opts"></div>
+
+    <div class="feedback" id="feedback"></div>
+  `;
+
+  showVideo(idx,document.getElementById("m"));
+
+  app.querySelector(".question").textContent=t.q;
+
+  const box=document.getElementById("opts");
+
+  shuffle(t.options).forEach(o=>{
+
+    const b=document.createElement("button");
+
+    b.className="opt";
+    b.textContent=o;
+
+    b.onclick=()=>pick(b,o===t.answer);
+
+    box.appendChild(b);
+  });
+}
+
+/* ================= ANSWER SYSTEM ================= */
+
+function pick(btn,ok){
+
+  if(btn.disabled)return;
+
+  const feedback=document.getElementById("feedback");
+
+  if(ok){
+
+    // CORRECT ANSWER
+    document.querySelectorAll(".opt").forEach(b=>{
+      b.disabled=true;
+    });
+
+    btn.classList.add("good");
+
+    feedback.textContent="✓ CORRECT! +50 🔥";
+
+    const f=document.getElementById("flame");
+
+    if(f){
+      f.textContent="🔥 "+(flames()+50);
+      f.classList.add("bump");
+    }
+
+    // Celebration for each correct answer
+    confetti();
+
+    // Advance only after correct answer
+    setTimeout(()=>{
+
+      idx++;
+
+      save();
+
+      render();
+
+    },1300);
+
+  }else{
+
+    // WRONG ANSWER: STAY ON SAME VIDEO
+    btn.classList.add("bad");
+    btn.disabled=true;
+
+    wrongVibration();
+
+    feedback.textContent="✕ Incorrect! Try another answer.";
+
+    // No index increment
+    // No save
+    // No next video
+  }
+}
+
+/* ================= START ================= */
+
+render();
+
+</script>
+</body>
+</html>
